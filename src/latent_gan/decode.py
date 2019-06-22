@@ -11,11 +11,11 @@ from rdkit import Chem
 from latent_gan.autoencoder import autoencoder
 
 
-def decode(latent_mols_file, output_smiles_file_path=None, message=''):
+def decode(model_path, latent_mols_file, output_smiles_file_path=None, message=''):
     print("BEGIN")
     print("Message: %s " % message)
     sys.stdout.flush()
-    model = autoencoder.load_model()
+    model = autoencoder.load_model_from_path(model_path)
 
     if output_smiles_file_path is None:
         output_smiles_file_path = os.path.join(os.path.dirname(latent_mols_file), 'decoded_smiles.smi')
@@ -51,6 +51,7 @@ def decode(latent_mols_file, output_smiles_file_path=None, message=''):
 def main():
     parser = argparse.ArgumentParser(description="Load and train a model")
 
+    parser.add_argument("--model_path", "-p", help="The path to the model.", type=str, required=True)
     parser.add_argument("--latent_mols_file", "-l", help="The path to a data file.", type=str, required=True)
     parser.add_argument("--output_smiles_file_path", "-o", help="Prefix to the folder to save output smiles.", type=str)
     parser.add_argument("--message", "-m", help="Message printed before training.", type=str)
