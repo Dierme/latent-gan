@@ -1,5 +1,8 @@
+# -*- coding: utf-8 -*-
+
 import argparse
 import csv
+
 from rdkit import Chem
 
 

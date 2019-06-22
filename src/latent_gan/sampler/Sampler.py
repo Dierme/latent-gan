@@ -1,6 +1,9 @@
-from latent_gan.models.Generator import Generator
+# -*- coding: utf-8 -*-
+
 import numpy as np
 import torch
+
+from latent_gan.models.Generator import Generator
 
 
 class Sampler(object):

@@ -1,4 +1,7 @@
+# -*- coding: utf-8 -*-
+
 import argparse
+
 from latent_gan.runners.CreateModelRunner import CreateModelRunner
 
 

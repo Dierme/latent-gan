@@ -1,8 +1,13 @@
-from rdkit import Chem
-import json
+# -*- coding: utf-8 -*-
+
 import argparse
-import os, sys
+import json
+import os
+import sys
+
 import numpy as np
+from rdkit import Chem
+
 from latent_gan.autoencoder import autoencoder
 
 
@@ -19,7 +24,7 @@ def decode(latent_mols_file, output_smiles_file_path=None, message=''):
         latent = json.load(f)
 
     invalids = 0
-    batch_size = 128    # decoding batch size
+    batch_size = 128  # decoding batch size
     n = len(latent)
 
     with open(output_smiles_file_path, 'w') as smiles_file:

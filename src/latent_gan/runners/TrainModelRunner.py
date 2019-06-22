@@ -1,15 +1,19 @@
-from latent_gan.models.Discriminator import Discriminator
-from latent_gan.models.Generator import Generator
-from latent_gan.datasets.LatentMolsDataset import LatentMolsDataset
-from latent_gan.sampler.Sampler import Sampler
-from latent_gan.decode import decode
+# -*- coding: utf-8 -*-
+
+import json
 import os
+import sys
+import time
+
+import numpy as np
 import torch
 import torch.autograd as autograd
-import numpy as np
-import json
-import time
-import sys
+
+from latent_gan.datasets.LatentMolsDataset import LatentMolsDataset
+from latent_gan.decode import decode
+from latent_gan.models.Discriminator import Discriminator
+from latent_gan.models.Generator import Generator
+from latent_gan.sampler.Sampler import Sampler
 
 
 class TrainModelRunner:
@@ -17,7 +21,7 @@ class TrainModelRunner:
     lambda_gp = 10
 
     def __init__(self, input_data_path, output_model_folder, decode_mols_save_path='', n_epochs=200, starting_epoch=1,
-                 batch_size=64, lr=0.0002, b1=0.5, b2=0.999,  n_critic=5, sample_interval=10,
+                 batch_size=64, lr=0.0002, b1=0.5, b2=0.999, n_critic=5, sample_interval=10,
                  save_interval=100, sample_after_training=100, message=""):
         self.message = message
 

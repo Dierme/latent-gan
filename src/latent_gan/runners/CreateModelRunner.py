@@ -1,8 +1,12 @@
+# -*- coding: utf-8 -*-
+
+import json
+import os
+
+import numpy as np
+
 from latent_gan.models.Discriminator import Discriminator
 from latent_gan.models.Generator import Generator
-import os
-import numpy as np
-import json
 
 
 class CreateModelRunner:
@@ -15,7 +19,7 @@ class CreateModelRunner:
         # get data
         latent_vector_file = open(self.input_data_path, "r")
         latent_space_mols = np.array(json.load(latent_vector_file))
-        shape = latent_space_mols.shape     # expecting tuple (set_size, dim_1, dim_2)
+        shape = latent_space_mols.shape  # expecting tuple (set_size, dim_1, dim_2)
 
         data_shape = tuple([shape[1], shape[2]])
         # create Discriminator

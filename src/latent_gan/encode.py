@@ -1,6 +1,10 @@
-from rdkit import Chem
-import json
+# -*- coding: utf-8 -*-
+
 import argparse
+import json
+
+from rdkit import Chem
+
 from latent_gan.autoencoder import autoencoder
 
 

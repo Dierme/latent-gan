@@ -1,5 +1,8 @@
-from ddc_pub import ddc_v3 as ddc
+# -*- coding: utf-8 -*-
+
 import os
+
+from ddc_pub import ddc_v3 as ddc
 
 DEFAULT_MODEL_VERSION = '9784435'
 

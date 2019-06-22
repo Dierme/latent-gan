@@ -1,11 +1,16 @@
+# -*- coding: utf-8 -*-
+
+import argparse
+import json
+import os
+import sys
+from functools import partial
+from multiprocessing import Pool
+
 import numpy as np
 from rdkit import Chem
-import json
-import argparse
-import os, sys
+
 from latent_gan.autoencoder import autoencoder
-from multiprocessing import Pool
-from functools import partial
 
 
 def latent_to_smile_string(latent, model, file_path):

@@ -1,6 +1,12 @@
-import json, argparse, sys
-from latent_gan.decode import decode
+# -*- coding: utf-8 -*-
+
+import argparse
+import json
+import sys
+
 import torch
+
+from latent_gan.decode import decode
 from latent_gan.models.Generator import Generator
 from latent_gan.sampler.Sampler import Sampler
 

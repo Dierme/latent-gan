@@ -1,7 +1,11 @@
+# -*- coding: utf-8 -*-
+
+import json
+
+import torch
+
 from latent_gan.models.Generator import Generator
 from latent_gan.sampler.Sampler import Sampler
-import torch
-import json
 
 
 class TrainModelRunner:
