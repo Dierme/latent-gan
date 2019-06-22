@@ -2,12 +2,11 @@
 
 import os
 
-from ddc_pub import ddc_v3 as ddc
-
 DEFAULT_MODEL_VERSION = '9784435'
 
 
 def load_model(model_version=None):
+    from ddc_pub import ddc_v3 as ddc
     # Import model
     if model_version is None:
         model_version = DEFAULT_MODEL_VERSION
