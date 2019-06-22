@@ -1,4 +1,4 @@
-from models.Generator import Generator
+from latent_gan.models.Generator import Generator
 import numpy as np
 import torch
 

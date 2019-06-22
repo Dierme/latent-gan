@@ -1,8 +1,7 @@
-import numpy as np
 from rdkit import Chem
 import json
 import argparse
-from autoencoder import autoencoder
+from latent_gan.autoencoder import autoencoder
 
 
 def encode(smiles_file, output_smiles_file_path=None):

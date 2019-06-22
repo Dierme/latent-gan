@@ -1,5 +1,5 @@
-from models.Generator import Generator
-from sampler.Sampler import Sampler
+from latent_gan.models.Generator import Generator
+from latent_gan.sampler.Sampler import Sampler
 import torch
 import json
 

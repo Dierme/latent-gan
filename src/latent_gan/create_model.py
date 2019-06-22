@@ -1,5 +1,5 @@
 import argparse
-from runners.CreateModelRunner import CreateModelRunner
+from latent_gan.runners.CreateModelRunner import CreateModelRunner
 
 
 def create_model():

@@ -3,7 +3,7 @@ import json
 import argparse
 import os, sys
 import numpy as np
-from autoencoder import autoencoder
+from latent_gan.autoencoder import autoencoder
 
 
 def decode(latent_mols_file, output_smiles_file_path=None, message=''):

@@ -3,7 +3,7 @@ from rdkit import Chem
 import json
 import argparse
 import os, sys
-from autoencoder import autoencoder
+from latent_gan.autoencoder import autoencoder
 from multiprocessing import Pool
 from functools import partial
 

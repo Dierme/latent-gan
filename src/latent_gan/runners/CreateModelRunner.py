@@ -1,6 +1,5 @@
-import pickle
-from models.Discriminator import Discriminator
-from models.Generator import Generator
+from latent_gan.models.Discriminator import Discriminator
+from latent_gan.models.Generator import Generator
 import os
 import numpy as np
 import json

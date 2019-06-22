@@ -1,9 +1,8 @@
-import pickle
-from models.Discriminator import Discriminator
-from models.Generator import Generator
-from datasets.LatentMolsDataset import LatentMolsDataset
-from sampler.Sampler import Sampler
-from decode import decode
+from latent_gan.models.Discriminator import Discriminator
+from latent_gan.models.Generator import Generator
+from latent_gan.datasets.LatentMolsDataset import LatentMolsDataset
+from latent_gan.sampler.Sampler import Sampler
+from latent_gan.decode import decode
 import os
 import torch
 import torch.autograd as autograd

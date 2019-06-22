@@ -1,5 +1,5 @@
 import argparse
-from runners.TrainModelRunner import TrainModelRunner
+from latent_gan.runners.TrainModelRunner import TrainModelRunner
 
 
 def train_model():
