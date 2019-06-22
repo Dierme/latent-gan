@@ -2,7 +2,7 @@ import os, json, argparse, sys
 from decode import decode
 import torch
 from models.Generator import Generator
-from src.Sampler import Sampler
+from sampler.Sampler import Sampler
 
 
 def sample(generator_path, output_sampled_latent_file, sample_number=50000, message='samling the generator',

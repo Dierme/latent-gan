@@ -2,7 +2,7 @@ import pickle
 from models.Discriminator import Discriminator
 from models.Generator import Generator
 from datasets.LatentMolsDataset import LatentMolsDataset
-from src.Sampler import Sampler
+from sampler.Sampler import Sampler
 from decode import decode
 import os
 import torch

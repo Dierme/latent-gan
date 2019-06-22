@@ -1,5 +1,5 @@
 from models.Generator import Generator
-from src.Sampler import Sampler
+from sampler.Sampler import Sampler
 import torch
 import json
 
