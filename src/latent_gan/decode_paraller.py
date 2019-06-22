@@ -58,7 +58,8 @@ def decode(latent_mols_file, output_smiles_file_path=None):
         pool.map(to_smile_partial, chunke_latent)
 
 
-if __name__ == "__main__":
+def main():
+    """Load and train a model."""
     parser = argparse.ArgumentParser(description="Load and train a model")
 
     parser.add_argument("--latent_mols_file", "-l", help="The path to a data file.", type=str, required=True)
@@ -66,3 +67,7 @@ if __name__ == "__main__":
 
     args = {k: v for k, v in vars(parser.parse_args()).items() if v is not None}
     decode(**args)
+
+
+if __name__ == "__main__":
+    main()

@@ -5,7 +5,8 @@ import argparse
 from latent_gan.runners.CreateModelRunner import CreateModelRunner
 
 
-def create_model():
+def main():
+    """Create a model with the vocabulary extracted from a SMILES file."""
     parser = argparse.ArgumentParser(description="Create a model with the vocabulary extracted from a SMILES file.")
 
     parser.add_argument("--input-data-path", "-i", help="The path to a data file.", type=str, required=True)
@@ -18,4 +19,4 @@ def create_model():
 
 
 if __name__ == "__main__":
-    create_model()
+    main()

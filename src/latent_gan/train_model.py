@@ -5,7 +5,8 @@ import argparse
 from latent_gan.runners.TrainModelRunner import TrainModelRunner
 
 
-def train_model():
+def main():
+    """Load and train a model."""
     parser = argparse.ArgumentParser(description="Load and train a model")
 
     parser.add_argument("--input-data-path", "-i", help="The path to a data file.", type=str, required=True)
@@ -31,4 +32,4 @@ def train_model():
 
 
 if __name__ == "__main__":
-    train_model()
+    main()

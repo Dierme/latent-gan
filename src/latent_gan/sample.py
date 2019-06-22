@@ -11,7 +11,7 @@ from latent_gan.models.Generator import Generator
 from latent_gan.sampler.Sampler import Sampler
 
 
-def sample(generator_path, output_sampled_latent_file, sample_number=50000, message='samling the generator',
+def sample(generator_path, output_sampled_latent_file, sample_number=50000, message='sampling the generator',
            decode_sampled=False, output_decoded_smiles_file=''):
     print(message)
     sys.stdout.flush()
@@ -48,7 +48,8 @@ def sample(generator_path, output_sampled_latent_file, sample_number=50000, mess
         decode(output_sampled_latent_file, output_decoded_smiles_file, message='Decoding mol. Call from sample script.')
 
 
-if __name__ == "__main__":
+def main():
+    """Load and train a model."""
     parser = argparse.ArgumentParser(description="Load and train a model")
 
     parser.add_argument("--generator-path", "-l", help="The path to a data file.", type=str, required=True)
@@ -61,7 +62,11 @@ if __name__ == "__main__":
 
     args = {k: v for k, v in vars(parser.parse_args()).items() if v is not None}
 
-    if args['decode_sampled'] == True:
-        if 'output_decoded_smiles_file' not in args:
-            raise Exception('Argument \'output_decoded_smiles_file\' should be set if \'decode\'=True')
+    if args['decode_sampled'] is True and 'output_decoded_smiles_file' not in args:
+        raise Exception('Argument \'output_decoded_smiles_file\' should be set if \'decode\'=True')
+
     sample(**args)
+
+
+if __name__ == "__main__":
+    main()

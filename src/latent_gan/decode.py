@@ -48,7 +48,7 @@ def decode(latent_mols_file, output_smiles_file_path=None, message=''):
     print("Total: [%d] Valid: [%d]" % (n, (n - invalids) / n * 100))
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description="Load and train a model")
 
     parser.add_argument("--latent_mols_file", "-l", help="The path to a data file.", type=str, required=True)
@@ -57,3 +57,7 @@ if __name__ == "__main__":
 
     args = {k: v for k, v in vars(parser.parse_args()).items() if v is not None}
     decode(**args)
+
+
+if __name__ == "__main__":
+    main()

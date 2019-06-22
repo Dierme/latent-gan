@@ -37,7 +37,7 @@ def encode(smiles_file, output_smiles_file_path=None):
     return
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description="Load and train a model")
 
     parser.add_argument("--smiles-file", "-sf", help="The path to a data file.", type=str, required=True)
@@ -45,3 +45,7 @@ if __name__ == "__main__":
 
     args = {k: v for k, v in vars(parser.parse_args()).items() if v is not None}
     encode(**args)
+
+
+if __name__ == "__main__":
+    main()
