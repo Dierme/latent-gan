@@ -5,10 +5,8 @@ import json
 
 from rdkit import Chem
 
-from latent_gan.autoencoder import autoencoder
 
-
-def encode(model_path, smiles_file, output_smiles_file_path=None):
+def encode(smiles_file, output_smiles_file_path=None):
     """Encoding smile strings into latent vectors that are used to train GAN.
 
     :param model_path:
@@ -16,7 +14,8 @@ def encode(model_path, smiles_file, output_smiles_file_path=None):
     :param output_smiles_file_path:
     :return:
     """
-    model = autoencoder.load_model_from_path(model_path)
+    from latent_gan.autoencoder import autoencoder
+    model = autoencoder.load_model()
 
     # Input SMILES
     smiles_in = []
@@ -41,7 +40,6 @@ def encode(model_path, smiles_file, output_smiles_file_path=None):
 def main():
     parser = argparse.ArgumentParser(description="Load and train a model")
 
-    parser.add_argument("--model_path", "-p", help="The path to the model.", type=str, required=True)
     parser.add_argument("--smiles-file", "-sf", help="The path to a data file.", type=str, required=True)
     parser.add_argument("--output_smiles_file_path", "-o", help="Prefix to the folder to save output smiles.", type=str)
 

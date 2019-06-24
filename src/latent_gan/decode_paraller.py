@@ -10,8 +10,6 @@ from multiprocessing import Pool
 import numpy as np
 from rdkit import Chem
 
-from latent_gan.autoencoder import autoencoder
-
 
 def latent_to_smile_string(latent, model, file_path):
     """
@@ -37,10 +35,12 @@ def latent_to_smile_string(latent, model, file_path):
             smiles_file.flush()
 
 
-def decode(model_path, latent_mols_file, output_smiles_file_path=None):
+def decode(latent_mols_file, output_smiles_file_path=None):
     print("BEGIN")
     sys.stdout.flush()
-    model = autoencoder.load_model_from_path(model_path)
+
+    from latent_gan.autoencoder import autoencoder
+    model = autoencoder.load_model()
 
     if output_smiles_file_path is None:
         output_smiles_file_path = os.path.join(os.path.dirname(latent_mols_file), 'decoded_smiles.smi')
@@ -62,7 +62,6 @@ def main():
     """Load and train a model."""
     parser = argparse.ArgumentParser(description="Load and train a model")
 
-    parser.add_argument("--model_path", "-p", help="The path to the model.", type=str, required=True)
     parser.add_argument("--latent_mols_file", "-l", help="The path to a data file.", type=str, required=True)
     parser.add_argument("--output_smiles_file_path", "-o", help="Prefix to the folder to save output smiles.", type=str)
 
