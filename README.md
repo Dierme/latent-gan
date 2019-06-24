@@ -15,6 +15,10 @@ A stub and an interface will be added soon to give an example of autoencoder and
 
 ## Installation
 
+Because this package requires PyTorch, if you are running Windows, 
+you should first install it by following its official documentation
+at https://github.com/pytorch/pytorch#install-pytorch.
+
 The code and its dependencies can be downloaded and installed from GitHub with:
 
 ```bash
